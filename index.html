@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinesya | Portofolio</title>
+<meta name="description" content="Portofolio Tinesya, mahasiswa Teknik Informatika.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* GANTI WARNA DI SINI */
+:root{--bg:#f3f5fb;--ink:#17204a;--muted:#545c80;--accent:#3346d3;--mark:#ffd84d;--line:#ccd2ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121735;--ink:#eef0ff;--muted:#aab1d8;--accent:#9aa8ff;--mark:#8a6d00;--line:#303866;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
+main,nav,footer{max-width:860px;margin:auto;padding:0 22px}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:22px}
+a{color:var(--accent);font-weight:600;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,summary{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(3.2rem,13vw,7rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.8rem;margin-bottom:18px}
+header{padding:80px 0 30px}
+header p{font-size:1.3rem;max-width:34ch;margin:16px 0 28px}
+.btn{display:inline-block;background:var(--mark);color:var(--ink);padding:11px 20px;border-radius:8px;text-decoration:none}
+section{padding-top:64px}
+section>p{max-width:62ch}
+details{border-top:2px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:2px solid var(--line)}
+summary{font-size:1.4rem;font-weight:500;cursor:pointer}
+summary small{display:block;font:400 .95rem Figtree,system-ui,sans-serif;color:var(--muted);margin-top:6px}
+details p{max-width:62ch;margin:14px 0 8px}
+dt{font-weight:600;margin-top:14px}
+dd{color:var(--muted)}
+footer{padding-top:72px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#tentang">Tentang</a>
+  <a href="#proyek">Proyek</a>
+  <a href="#skill">Skill</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<main>
+<header>
+  <h1>Tinesya</h1>
+  <p>Mahasiswa Teknik Informatika yang membangun aplikasi web dan bot untuk mempermudah pekerjaan sehari-hari.</p>
+  <a class="btn" href="#proyek">Lihat proyek</a>
+</header>
+
+<section id="tentang">
+  <h2>Tentang saya</h2>
+  <p>Saya kuliah di Program Studi Teknik Informatika, Universitas Indraprasta PGRI. Saat ini saya sedang menyelesaikan Tugas Akhir tentang sistem pendukung keputusan.</p>
+</section>
+
+<section id="proyek">
+  <h2>Proyek</h2>
+
+  <details open>
+    <summary>SPK penerima KJP<small>PHP, MySQL, JavaScript. Metode AHP dan SAW</small></summary>
+    <p>Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar. AHP menentukan bobot kriteria, SAW menghitung skor siswa. Ada data siswa, peringkat, surat rekomendasi, dan ekspor Excel.</p>
+    <!-- <a href="LINK_GITHUB">Lihat kode</a> -->
+  </details>
+
+  <details>
+    <summary>Pemesanan coffee shop<small>Web, QR code, notifikasi push. Sedang dikembangkan</small></summary>
+    <p>Pelanggan memindai QR untuk memesan, lalu dirancang menerima notifikasi saat pesanan siap diambil.</p>
+    <!-- <a href="LINK_GITHUB">Lihat kode</a> -->
+  </details>
+
+  <details>
+    <summary>LibraryBot<small>n8n, Docker, Google Sheets, LLM. Tim 3 orang</small></summary>
+    <p>Bot Telegram berbasis AI Agent untuk sistem perpustakaan digital.</p>
+    <!-- GANTI: tulis bagian yang kamu kerjakan di tim -->
+  </details>
+</section>
+
+<section id="skill">
+  <h2>Skill</h2>
+  <!-- GANTI: sisakan yang benar-benar kamu kuasai -->
+  <dl>
+    <dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd>
+    <dt>Database</dt><dd>MySQL</dd>
+    <dt>Tools</dt><dd>XAMPP, n8n, Docker</dd>
+  </dl>
+</section>
+
+<section id="kontak">
+  <h2>Kontak</h2>
+  <!-- GANTI email dan username -->
+  <p><a href="mailto:emailkamu@example.com">emailkamu@example.com</a></p>
+  <p><a href="https://github.com/Tinesyazmn">GitHub</a></p>
+  <p><a href="https://linkedin.com/in/username-kamu">LinkedIn</a></p>
+</section>
+</main>
+
+<footer>© 2026 Tinesya</footer>
+</body>
+</html>
