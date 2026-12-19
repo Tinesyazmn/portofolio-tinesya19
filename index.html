@@ -50,13 +50,19 @@ h2{font-size:2rem;margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;transition:transform .3s}
 #toast.show{transform:translate(-50%,0)}
 footer{text-align:center;color:var(--muted);padding-bottom:36px}
+.edu{color:var(--muted);margin-top:-6px}
+body::before{content:"";position:absolute;top:-120px;right:-140px;width:420px;height:420px;background:radial-gradient(circle,var(--lav),transparent 70%);opacity:.7;z-index:-1;pointer-events:none}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:8px 18px;border-radius:99px;font-weight:600;font-size:.95rem}
+.skills span:nth-child(4n+1){background:var(--blush)}.skills span:nth-child(4n+2){background:var(--lav)}.skills span:nth-child(4n+3){background:var(--mint)}.skills span:nth-child(4n){background:var(--peach)}
 @media (max-width:700px){.hero{grid-template-columns:1fr}.photo{max-width:260px;order:-1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></nav>
+<nav><a href="#proyek">Proyek</a><a href="#skill">Skill</a><a href="#kontak">Kontak</a></nav>
 
 <header class="hero">
   <div>
@@ -64,6 +70,8 @@ footer{text-align:center;color:var(--muted);padding-bottom:36px}
     <!-- GANTI: ceritain dirimu singkat -->
     <p>Mahasiswa Teknik Informatika yang suka bikin aplikasi web dan bot supaya urusan sehari-hari jadi lebih gampang.</p>
     <a class="btn" href="#proyek">Lihat proyekku</a>
+    <!-- GANTI kalau perlu -->
+    <p class="edu">Teknik Informatika, Universitas Indraprasta PGRI. Sedang menyelesaikan Tugas Akhir.</p>
   </div>
   <!-- GANTI FOTO: upload foto bernama foto.jpg ke folder yang sama -->
   <div class="photo"><span>T</span><img src="foto.jpg" alt="Foto Tinesya" onerror="this.remove()"></div>
@@ -79,6 +87,8 @@ footer{text-align:center;color:var(--muted);padding-bottom:36px}
   </div>
   <div class="grid">
     <article class="card" data-t="web">
+      <!-- screenshot: upload spk.png ke repo -->
+      <img class="shot" src="spk.png" alt="Tampilan SPK Penerima KJP" onerror="this.remove()">
       <h3>SPK Penerima KJP</h3>
       <div class="tags">PHP, MySQL, AHP, SAW</div>
       <p>Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar.</p>
@@ -86,6 +96,8 @@ footer{text-align:center;color:var(--muted);padding-bottom:36px}
       <button aria-expanded="false">Selengkapnya</button>
     </article>
     <article class="card" data-t="web">
+      <!-- screenshot: upload kopi.png ke repo -->
+      <img class="shot" src="kopi.png" alt="Tampilan Pemesanan Coffee Shop" onerror="this.remove()">
       <h3>Pemesanan Coffee Shop</h3>
       <div class="tags">Web, QR code, notifikasi push</div>
       <p>Pelanggan memindai QR untuk memesan, lalu dapat notifikasi saat pesanan siap.</p>
@@ -93,6 +105,8 @@ footer{text-align:center;color:var(--muted);padding-bottom:36px}
       <button aria-expanded="false">Selengkapnya</button>
     </article>
     <article class="card" data-t="bot">
+      <!-- screenshot: upload bot.png ke repo -->
+      <img class="shot" src="bot.png" alt="Tampilan LibraryBot" onerror="this.remove()">
       <h3>LibraryBot</h3>
       <div class="tags">n8n, Telegram, AI Agent</div>
       <p>Bot Telegram untuk sistem perpustakaan digital, dikerjakan dalam tim.</p>
@@ -102,18 +116,27 @@ footer{text-align:center;color:var(--muted);padding-bottom:36px}
   </div>
 </section>
 
+<section id="skill">
+  <h2>Skill</h2>
+  <p class="sub">Yang biasa kupakai.</p>
+  <!-- GANTI: sisakan yang benar-benar kamu kuasai -->
+  <div class="skills">
+    <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>n8n</span><span>Telegram Bot</span>
+  </div>
+</section>
+
 <section id="kontak" class="contact">
   <h2>Yuk ngobrol</h2>
   <p>Terbuka untuk magang, kolaborasi, atau sekadar tanya-tanya.</p>
   <div class="links">
     <!-- GANTI email dan username -->
-    <button class="btn" id="copy" data-mail="tinesyanur.azmiani24@gmail.com">Salin email</button>
-    <a href="https://github.com/Tinesyazmn">GitHub</a>
+    <button class="btn" id="copy" data-mail="emailkamu@example.com">Salin email</button>
+    <a href="https://github.com/username-kamu">GitHub</a>
     <a href="https://linkedin.com/in/username-kamu">LinkedIn</a>
   </div>
 </section>
 </div>
-<footer>© Tinesya Nur Azmiani</footer>
+<footer>© 2026 Tinesya</footer>
 <div id="toast" role="status">Email tersalin</div>
 
 <script>
