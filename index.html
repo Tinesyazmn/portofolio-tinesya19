@@ -5,97 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tinesya | Portofolio</title>
 <meta name="description" content="Portofolio Tinesya, mahasiswa Teknik Informatika.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* GANTI WARNA DI SINI */
-:root{--bg:#f3f5fb;--ink:#17204a;--muted:#545c80;--accent:#3346d3;--mark:#ffd84d;--line:#ccd2ea;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121735;--ink:#eef0ff;--muted:#aab1d8;--accent:#9aa8ff;--mark:#8a6d00;--line:#303866;color-scheme:dark}}
+:root{--bg:#fff3f5;--blush:#ffd6df;--lav:#e6ddff;--mint:#d6f2e5;--peach:#ffe5d2;--ink:#4a2c3b;--muted:#7d5f6d;--rose:#b83a63;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
-main,nav,footer{max-width:860px;margin:auto;padding:0 22px}
-nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:22px}
-a{color:var(--accent);font-weight:600;text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,summary{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
-h1{font-size:clamp(3.2rem,13vw,7rem);font-weight:800;letter-spacing:-.03em}
-h2{font-size:1.8rem;margin-bottom:18px}
-header{padding:80px 0 30px}
-header p{font-size:1.3rem;max-width:34ch;margin:16px 0 28px}
-.btn{display:inline-block;background:var(--mark);color:var(--ink);padding:11px 20px;border-radius:8px;text-decoration:none}
-section{padding-top:64px}
-section>p{max-width:62ch}
-details{border-top:2px solid var(--line);padding:20px 0}
-details:last-of-type{border-bottom:2px solid var(--line)}
-summary{font-size:1.4rem;font-weight:500;cursor:pointer}
-summary small{display:block;font:400 .95rem Figtree,system-ui,sans-serif;color:var(--muted);margin-top:6px}
-details p{max-width:62ch;margin:14px 0 8px}
-dt{font-weight:600;margin-top:14px}
-dd{color:var(--muted)}
-footer{padding-top:72px;padding-bottom:40px}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.chip,.btn{font-family:Gabarito,system-ui,sans-serif}
+a{color:var(--rose);font-weight:600;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:900px;margin:auto;padding:0 22px}
+nav{display:flex;gap:20px;padding:22px 0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--rose)}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;padding:36px 0 70px}
+h1{font-size:clamp(3rem,10vw,5.6rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.hero p{font-size:1.2rem;margin:18px 0 26px;max-width:36ch}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:12px 22px;border-radius:99px;font-size:1rem;font-weight:500;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.photo{position:relative;width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--blush),var(--lav));border-radius:58% 42% 55% 45%/50% 55% 45% 50%;overflow:hidden;display:grid;place-items:center;font:700 6rem Gabarito,sans-serif;color:var(--rose);transition:border-radius .8s,transform .8s}
+.photo:hover{border-radius:42% 58% 45% 55%/55% 45% 55% 45%;transform:rotate(-3deg)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{padding:56px 0}
+h2{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{border:2px solid var(--blush);background:#fff;color:var(--ink);padding:7px 18px;border-radius:99px;cursor:pointer;font-size:.95rem}
+.chip[aria-pressed=true]{background:var(--blush);border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border-radius:26px;padding:26px;transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card:nth-child(1){background:var(--blush)}.card:nth-child(2){background:var(--lav)}.card:nth-child(3){background:var(--mint)}
+.card h3{font-size:1.3rem;line-height:1.25;margin-bottom:6px}
+.tags{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.card button{background:none;border:0;padding:0;margin-top:12px;color:var(--rose);font:600 1rem Nunito,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.more{display:none;margin-top:10px}
+.card.open .more{display:block}
+.card[hidden]{display:none}
+.contact{background:var(--peach);border-radius:36px;padding:44px 28px;text-align:center;margin-bottom:50px}
+.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px}
+.links a{background:#fff;padding:10px 20px;border-radius:99px;text-decoration:none}
+.links a:hover{background:var(--blush)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;transition:transform .3s}
+#toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);padding-bottom:36px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.photo{max-width:260px;order:-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav>
-  <a href="#tentang">Tentang</a>
-  <a href="#proyek">Proyek</a>
-  <a href="#skill">Skill</a>
-  <a href="#kontak">Kontak</a>
-</nav>
+<div class="wrap">
+<nav><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></nav>
 
-<main>
-<header>
-  <h1>Tinesya</h1>
-  <p>Mahasiswa Teknik Informatika yang membangun aplikasi web dan bot untuk mempermudah pekerjaan sehari-hari.</p>
-  <a class="btn" href="#proyek">Lihat proyek</a>
+<header class="hero">
+  <div>
+    <h1>Hai, aku Tinesya</h1>
+    <!-- GANTI: ceritain dirimu singkat -->
+    <p>Mahasiswa Teknik Informatika yang suka bikin aplikasi web dan bot supaya urusan sehari-hari jadi lebih gampang.</p>
+    <a class="btn" href="#proyek">Lihat proyekku</a>
+  </div>
+  <!-- GANTI FOTO: upload foto bernama foto.jpg ke folder yang sama -->
+  <div class="photo"><span>T</span><img src="foto.jpg" alt="Foto Tinesya" onerror="this.remove()"></div>
 </header>
-
-<section id="tentang">
-  <h2>Tentang saya</h2>
-  <p>Saya kuliah di Program Studi Teknik Informatika, Universitas Indraprasta PGRI. Saat ini saya sedang menyelesaikan Tugas Akhir tentang sistem pendukung keputusan.</p>
-</section>
 
 <section id="proyek">
   <h2>Proyek</h2>
-
-  <details open>
-    <summary>SPK penerima KJP<small>PHP, MySQL, JavaScript. Metode AHP dan SAW</small></summary>
-    <p>Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar. AHP menentukan bobot kriteria, SAW menghitung skor siswa. Ada data siswa, peringkat, surat rekomendasi, dan ekspor Excel.</p>
-    <!-- <a href="LINK_GITHUB">Lihat kode</a> -->
-  </details>
-
-  <details>
-    <summary>Pemesanan coffee shop<small>Web, QR code, notifikasi push. Sedang dikembangkan</small></summary>
-    <p>Pelanggan memindai QR untuk memesan, lalu dirancang menerima notifikasi saat pesanan siap diambil.</p>
-    <!-- <a href="LINK_GITHUB">Lihat kode</a> -->
-  </details>
-
-  <details>
-    <summary>LibraryBot<small>n8n, Docker, Google Sheets, LLM. Tim 3 orang</small></summary>
-    <p>Bot Telegram berbasis AI Agent untuk sistem perpustakaan digital.</p>
-    <!-- GANTI: tulis bagian yang kamu kerjakan di tim -->
-  </details>
+  <p class="sub">Beberapa yang pernah dan sedang kukerjakan.</p>
+  <div class="chips" role="group" aria-label="Filter proyek">
+    <button class="chip" aria-pressed="true" data-f="all">Semua</button>
+    <button class="chip" aria-pressed="false" data-f="web">Web</button>
+    <button class="chip" aria-pressed="false" data-f="bot">Bot</button>
+  </div>
+  <div class="grid">
+    <article class="card" data-t="web">
+      <h3>SPK Penerima KJP</h3>
+      <div class="tags">PHP, MySQL, AHP, SAW</div>
+      <p>Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar.</p>
+      <div class="more"><p>AHP menentukan bobot kriteria, lalu SAW menghitung skor tiap siswa menjadi peringkat. <!-- <a href="LINK_GITHUB">Lihat kode</a> --></p></div>
+      <button aria-expanded="false">Selengkapnya</button>
+    </article>
+    <article class="card" data-t="web">
+      <h3>Pemesanan Coffee Shop</h3>
+      <div class="tags">Web, QR code, notifikasi push</div>
+      <p>Pelanggan memindai QR untuk memesan, lalu dapat notifikasi saat pesanan siap.</p>
+      <div class="more"><p>Masih dalam pengembangan. <!-- GANTI: update statusnya --></p></div>
+      <button aria-expanded="false">Selengkapnya</button>
+    </article>
+    <article class="card" data-t="bot">
+      <h3>LibraryBot</h3>
+      <div class="tags">n8n, Telegram, AI Agent</div>
+      <p>Bot Telegram untuk sistem perpustakaan digital, dikerjakan dalam tim.</p>
+      <div class="more"><p><!-- GANTI: tulis bagian yang kamu kerjakan -->Tulis perananmu di tim di sini.</p></div>
+      <button aria-expanded="false">Selengkapnya</button>
+    </article>
+  </div>
 </section>
 
-<section id="skill">
-  <h2>Skill</h2>
-  <!-- GANTI: sisakan yang benar-benar kamu kuasai -->
-  <dl>
-    <dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd>
-    <dt>Database</dt><dd>MySQL</dd>
-    <dt>Tools</dt><dd>XAMPP, n8n, Docker</dd>
-  </dl>
+<section id="kontak" class="contact">
+  <h2>Yuk ngobrol</h2>
+  <p>Terbuka untuk magang, kolaborasi, atau sekadar tanya-tanya.</p>
+  <div class="links">
+    <!-- GANTI email dan username -->
+    <button class="btn" id="copy" data-mail="emailkamu@example.com">Salin email</button>
+    <a href="https://github.com/username-kamu">GitHub</a>
+    <a href="https://linkedin.com/in/username-kamu">LinkedIn</a>
+  </div>
 </section>
-
-<section id="kontak">
-  <h2>Kontak</h2>
-  <!-- GANTI email dan username -->
-  <p><a href="mailto:emailkamu@example.com">emailkamu@example.com</a></p>
-  <p><a href="https://github.com/Tinesyazmn">GitHub</a></p>
-  <p><a href="https://linkedin.com/in/username-kamu">LinkedIn</a></p>
-</section>
-</main>
-
+</div>
 <footer>© 2026 Tinesya</footer>
+<div id="toast" role="status">Email tersalin</div>
+
+<script>
+// filter proyek
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    document.querySelectorAll('.card').forEach(function(k){
+      k.hidden = c.dataset.f!=='all' && k.dataset.t!==c.dataset.f;
+    });
+  });
+});
+// buka/tutup detail
+document.querySelectorAll('.card button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.closest('.card'), o=k.classList.toggle('open');
+    b.setAttribute('aria-expanded',o);
+    b.textContent=o?'Tutup':'Selengkapnya';
+  });
+});
+// salin email
+var t=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',function(e){
+  var m=e.currentTarget.dataset.mail;
+  function ok(msg){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
+  if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){ok('Email tersalin')},function(){ok(m)})}else{ok(m)}
+});
+</script>
 </body>
 </html>
