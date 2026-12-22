@@ -5,165 +5,200 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tinesya | Portofolio</title>
 <meta name="description" content="Portofolio Tinesya, mahasiswa Teknik Informatika.">
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* GANTI WARNA DI SINI */
 :root{--bg:#fff3f5;--blush:#ffd6df;--lav:#e6ddff;--mint:#d6f2e5;--peach:#ffe5d2;--ink:#4a2c3b;--muted:#7d5f6d;--rose:#b83a63;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,.chip,.btn{font-family:Gabarito,system-ui,sans-serif}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+em{color:var(--rose)}
 a{color:var(--rose);font-weight:600;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.wrap{max-width:900px;margin:auto;padding:0 22px}
-nav{display:flex;gap:20px;padding:22px 0}
-nav a{text-decoration:none;color:var(--ink)}
-nav a:hover{color:var(--rose)}
-.hero{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;padding:36px 0 70px}
-h1{font-size:clamp(3rem,10vw,5.6rem);line-height:1;font-weight:700;letter-spacing:-.02em}
-.hero p{font-size:1.2rem;margin:18px 0 26px;max-width:36ch}
-.btn{display:inline-block;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:12px 22px;border-radius:99px;font-size:1rem;font-weight:500;text-decoration:none;transition:transform .2s}
+.wrap{max-width:1000px;margin:auto;padding:0 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font-size:1.9rem;font-style:italic;color:var(--ink);text-decoration:none}
+.menu{display:flex;gap:26px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.menu a{color:var(--ink);text-decoration:none}
+.menu a:hover{color:var(--rose)}
+.pill{background:var(--blush);padding:9px 20px;border-radius:99px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:12px 24px;border-radius:99px;font:700 .85rem Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
 .btn:hover{transform:translateY(-3px)}
-.photo{position:relative;width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--blush),var(--lav));border-radius:58% 42% 55% 45%/50% 55% 45% 50%;overflow:hidden;display:grid;place-items:center;font:700 6rem Gabarito,sans-serif;color:var(--rose);transition:border-radius .8s,transform .8s}
-.photo:hover{border-radius:42% 58% 45% 55%/55% 45% 55% 45%;transform:rotate(-3deg)}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 70px}
+h1{font-size:clamp(2.8rem,8vw,4.8rem);margin-bottom:18px}
+.lead{max-width:36ch;margin-bottom:26px;color:var(--muted)}
+.photo{position:relative;aspect-ratio:4/5;max-width:340px;width:100%;justify-self:center;background:linear-gradient(160deg,var(--blush),var(--lav));border-radius:999px 999px 28px 28px;overflow:hidden;display:grid;place-items:center;font:600 6rem "Cormorant Garamond",serif;color:var(--rose)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:2rem;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.chip{border:2px solid var(--blush);background:#fff;color:var(--ink);padding:7px 18px;border-radius:99px;cursor:pointer;font-size:.95rem}
-.chip[aria-pressed=true]{background:var(--blush);border-color:var(--rose)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{border-radius:26px;padding:26px;transition:transform .25s}
-.card:hover{transform:translateY(-6px) rotate(-.6deg)}
-.card:nth-child(1){background:var(--blush)}.card:nth-child(2){background:var(--lav)}.card:nth-child(3){background:var(--mint)}
-.card h3{font-size:1.3rem;line-height:1.25;margin-bottom:6px}
-.tags{font-size:.9rem;color:var(--muted);margin-bottom:10px}
-.card button{background:none;border:0;padding:0;margin-top:12px;color:var(--rose);font:600 1rem Nunito,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.more{display:none;margin-top:10px}
-.card.open .more{display:block}
-.card[hidden]{display:none}
-.contact{background:var(--peach);border-radius:36px;padding:44px 28px;text-align:center;margin-bottom:50px}
-.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px}
-.links a{background:#fff;padding:10px 20px;border-radius:99px;text-decoration:none}
-.links a:hover{background:var(--blush)}
+.band{background:var(--blush)}
+.work{display:grid;grid-template-columns:210px 1fr;gap:32px;align-items:center;padding:52px 22px}
+.work h2{font-size:2.3rem}
+.arrows{display:flex;gap:10px;margin-top:18px}
+.arr{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--rose);font-size:1.2rem;cursor:pointer;transition:transform .2s}
+.arr:hover{transform:scale(1.1)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 240px;scroll-snap-align:start;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.pc>*{display:block}
+.thumb{position:relative;display:grid!important;place-items:center;aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,#fff,var(--lav));overflow:hidden;margin-bottom:10px;font:600 3rem "Cormorant Garamond",serif;color:var(--rose);transition:transform .25s}
+.pc:nth-child(2) .thumb{background:linear-gradient(135deg,#fff,var(--mint))}
+.pc:nth-child(3) .thumb{background:linear-gradient(135deg,#fff,var(--peach))}
+.pc:hover .thumb{transform:translateY(-6px)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+dialog{border:0;border-radius:24px;padding:30px;max-width:520px;width:calc(100% - 40px);background:var(--bg);color:var(--ink);margin:auto}
+dialog::backdrop{background:rgba(74,44,59,.45)}
+dialog h3{font-size:1.9rem;margin-bottom:4px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0}
+.gal:empty{display:none}
+.gal img{height:190px;border-radius:12px;scroll-snap-align:start;flex:0 0 auto}
+.dact{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:70px 22px;align-items:center}
+.about h2{font-size:2.3rem;margin-bottom:14px}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px}
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{perspective:800px;background:none;border:0;padding:0;height:150px;cursor:pointer;font:inherit;color:inherit}
+.in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f{font:600 1.5rem "Cormorant Garamond",serif}
+.b{transform:rotateY(180deg);background:#fff;font-size:.88rem;line-height:1.45}
+.flip:nth-child(1) .f{background:var(--blush)}.flip:nth-child(2) .f{background:var(--lav)}.flip:nth-child(3) .f{background:var(--mint)}.flip:nth-child(4) .f{background:var(--peach)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 22px 70px}
+.contact h2{font-size:2.3rem;margin-bottom:10px}
+.clist{display:grid;gap:12px}
+.clist a,.clist button{display:block;background:#fff;border:0;padding:14px 20px;border-radius:16px;font:600 1rem Nunito,sans-serif;color:var(--rose);text-align:left;text-decoration:none;cursor:pointer}
+.clist a:hover,.clist button:hover{background:var(--blush)}
+.bar{background:var(--rose);color:#fff;text-align:center;padding:18px;font-size:.85rem;letter-spacing:.06em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;transition:transform .3s}
 #toast.show{transform:translate(-50%,0)}
-footer{text-align:center;color:var(--muted);padding-bottom:36px}
-.edu{color:var(--muted);margin-top:-6px}
-body::before{content:"";position:absolute;top:-120px;right:-140px;width:420px;height:420px;background:radial-gradient(circle,var(--lav),transparent 70%);opacity:.7;z-index:-1;pointer-events:none}
-.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:16px}
-.skills{display:flex;flex-wrap:wrap;gap:10px}
-.skills span{padding:8px 18px;border-radius:99px;font-weight:600;font-size:.95rem}
-.skills span:nth-child(4n+1){background:var(--blush)}.skills span:nth-child(4n+2){background:var(--lav)}.skills span:nth-child(4n+3){background:var(--mint)}.skills span:nth-child(4n){background:var(--peach)}
-@media (max-width:700px){.hero{grid-template-columns:1fr}.photo{max-width:260px;order:-1}}
+@media (max-width:760px){.top{flex-wrap:wrap}.menu{order:3;width:100%;justify-content:center;gap:18px}.hero,.work,.about,.contact{grid-template-columns:1fr}.photo{order:-1;max-width:260px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="#proyek">Proyek</a><a href="#skill">Skill</a><a href="#kontak">Kontak</a></nav>
+  <header class="top">
+    <a class="logo" href="#">Tinesya.</a>
+    <nav class="menu" aria-label="Menu"><a href="#proyek">Proyek</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
+    <a class="pill" href="#kontak">Ngobrol yuk</a>
+  </header>
+  <section class="hero">
+    <div>
+      <p class="kicker">Hai, aku Tinesya</p>
+      <h1>Aku bikin sistem yang <em>berguna.</em></h1>
+      <!-- GANTI: intro singkat -->
+      <p class="lead">Mahasiswa Teknik Informatika yang suka bikin aplikasi web dan bot supaya urusan sehari-hari jadi lebih gampang.</p>
+      <a class="btn" href="#proyek">Lihat karya →</a>
+    </div>
+    <!-- GANTI FOTO: upload foto.jpg ke repo -->
+    <div class="photo"><span>T</span><img src="foto.jpg" alt="Foto Tinesya" onerror="this.remove()"></div>
+  </section>
+</div>
 
-<header class="hero">
+<div class="band" id="proyek">
+  <div class="wrap work">
+    <div>
+      <p class="kicker">Karya pilihan</p>
+      <h2>Proyek yang <em>berdampak.</em></h2>
+      <div class="arrows">
+        <button class="arr" id="prev" aria-label="Geser kiri">←</button>
+        <button class="arr" id="next" aria-label="Geser kanan">→</button>
+      </div>
+    </div>
+    <div class="track" id="track">
+      <!-- data-shots: nama file screenshot dipisah koma. data-link: link repo (boleh kosong) -->
+      <button class="pc" data-shots="spk1.png,spk2.png,spk3.png" data-title="SPK Penerima KJP" data-tags="PHP, MySQL, AHP, SAW" data-link="" data-desc="Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar. AHP menentukan bobot kriteria, SAW menghitung skor tiap siswa menjadi peringkat.">
+        <span class="thumb">01<img src="spk1.png" alt="Tampilan SPK Penerima KJP" onerror="this.remove()"></span>
+        <small>Web</small><b>SPK Penerima KJP</b>
+      </button>
+      <button class="pc" data-shots="kopi1.png,kopi2.png,kopi3.png" data-title="Pemesanan Coffee Shop" data-tags="Web, QR code, notifikasi push" data-link="" data-desc="Pelanggan memindai QR untuk memesan, lalu dapat notifikasi saat pesanan siap. Masih dalam pengembangan.">
+        <span class="thumb">02<img src="kopi1.png" alt="Tampilan web coffee shop" onerror="this.remove()"></span>
+        <small>Web</small><b>Pemesanan Coffee Shop</b>
+      </button>
+      <button class="pc" data-shots="bot1.png,bot2.png,bot3.png" data-title="LibraryBot" data-tags="n8n, Telegram, AI Agent" data-link="" data-desc="Bot Telegram untuk sistem perpustakaan digital, dikerjakan dalam tim. GANTI: tulis bagian yang kamu kerjakan.">
+        <span class="thumb">03<img src="bot1.png" alt="Tampilan LibraryBot" onerror="this.remove()"></span>
+        <small>Bot</small><b>LibraryBot</b>
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h3 id="dt"></h3>
+  <p class="kicker" id="dg"></p>
+  <div class="gal" id="dgal"></div>
+  <p id="dd"></p>
+  <div class="dact">
+    <a class="btn" id="dl" hidden target="_blank" rel="noopener">Lihat kode</a>
+    <form method="dialog"><button class="btn">Tutup</button></form>
+  </div>
+</dialog>
+
+<div class="wrap about" id="tentang">
   <div>
-    <h1>Hai, aku Tinesya</h1>
-    <!-- GANTI: ceritain dirimu singkat -->
-    <p>Mahasiswa Teknik Informatika yang suka bikin aplikasi web dan bot supaya urusan sehari-hari jadi lebih gampang.</p>
-    <a class="btn" href="#proyek">Lihat proyekku</a>
-    <!-- GANTI kalau perlu -->
-    <p class="edu">Teknik Informatika, Universitas Indraprasta PGRI. Sedang menyelesaikan Tugas Akhir.</p>
+    <p class="kicker">Tentang aku</p>
+    <h2>Dari ide jadi <em>aplikasi nyata.</em></h2>
+    <!-- GANTI: cerita singkat -->
+    <p>Aku kuliah di Teknik Informatika, Universitas Indraprasta PGRI, dan sedang menyelesaikan Tugas Akhir tentang sistem pendukung keputusan.</p>
+    <p class="hint">Tap kartu di samping buat lihat detailnya.</p>
   </div>
-  <!-- GANTI FOTO: upload foto bernama foto.jpg ke folder yang sama -->
-  <div class="photo"><span>T</span><img src="foto.jpg" alt="Foto Tinesya" onerror="this.remove()"></div>
-</header>
+  <div class="flips">
+    <button class="flip" aria-pressed="false"><span class="in"><span class="f">Web</span><span class="b">HTML, CSS, JavaScript, dan PHP untuk bikin aplikasi web.</span></span></button>
+    <button class="flip" aria-pressed="false"><span class="in"><span class="f">Database</span><span class="b">MySQL untuk menyimpan data siswa dan hasil perhitungan.</span></span></button>
+    <button class="flip" aria-pressed="false"><span class="in"><span class="f">Metode</span><span class="b">AHP dan SAW untuk menyusun peringkat penerima KJP.</span></span></button>
+    <button class="flip" aria-pressed="false"><span class="in"><span class="f">Otomasi</span><span class="b">n8n untuk membangun bot Telegram LibraryBot.</span></span></button>
+  </div>
+</div>
 
-<section id="proyek">
-  <h2>Proyek</h2>
-  <p class="sub">Beberapa yang pernah dan sedang kukerjakan.</p>
-  <div class="chips" role="group" aria-label="Filter proyek">
-    <button class="chip" aria-pressed="true" data-f="all">Semua</button>
-    <button class="chip" aria-pressed="false" data-f="web">Web</button>
-    <button class="chip" aria-pressed="false" data-f="bot">Bot</button>
+<div class="wrap contact" id="kontak">
+  <div>
+    <p class="kicker">Kontak</p>
+    <h2>Yuk bikin sesuatu <em>bareng.</em></h2>
+    <p>Terbuka untuk magang, kolaborasi, atau sekadar tanya-tanya.</p>
   </div>
-  <div class="grid">
-    <article class="card" data-t="web">
-      <!-- screenshot: upload spk.png ke repo -->
-      <img class="shot" src="spk.png" alt="Tampilan SPK Penerima KJP" onerror="this.remove()">
-      <h3>SPK Penerima KJP</h3>
-      <div class="tags">PHP, MySQL, AHP, SAW</div>
-      <p>Aplikasi web untuk membantu SMA Uswatun Hasanah merekomendasikan penerima Kartu Jakarta Pintar.</p>
-      <div class="more"><p>AHP menentukan bobot kriteria, lalu SAW menghitung skor tiap siswa menjadi peringkat. <!-- <a href="LINK_GITHUB">Lihat kode</a> --></p></div>
-      <button aria-expanded="false">Selengkapnya</button>
-    </article>
-    <article class="card" data-t="web">
-      <!-- screenshot: upload kopi.png ke repo -->
-      <img class="shot" src="kopi.png" alt="Tampilan Pemesanan Coffee Shop" onerror="this.remove()">
-      <h3>Pemesanan Coffee Shop</h3>
-      <div class="tags">Web, QR code, notifikasi push</div>
-      <p>Pelanggan memindai QR untuk memesan, lalu dapat notifikasi saat pesanan siap.</p>
-      <div class="more"><p>Masih dalam pengembangan. <!-- GANTI: update statusnya --></p></div>
-      <button aria-expanded="false">Selengkapnya</button>
-    </article>
-    <article class="card" data-t="bot">
-      <!-- screenshot: upload bot.png ke repo -->
-      <img class="shot" src="bot.png" alt="Tampilan LibraryBot" onerror="this.remove()">
-      <h3>LibraryBot</h3>
-      <div class="tags">n8n, Telegram, AI Agent</div>
-      <p>Bot Telegram untuk sistem perpustakaan digital, dikerjakan dalam tim.</p>
-      <div class="more"><p><!-- GANTI: tulis bagian yang kamu kerjakan -->Tulis perananmu di tim di sini.</p></div>
-      <button aria-expanded="false">Selengkapnya</button>
-    </article>
-  </div>
-</section>
-
-<section id="skill">
-  <h2>Skill</h2>
-  <p class="sub">Yang biasa kupakai.</p>
-  <!-- GANTI: sisakan yang benar-benar kamu kuasai -->
-  <div class="skills">
-    <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>n8n</span><span>Telegram Bot</span>
-  </div>
-</section>
-
-<section id="kontak" class="contact">
-  <h2>Yuk ngobrol</h2>
-  <p>Terbuka untuk magang, kolaborasi, atau sekadar tanya-tanya.</p>
-  <div class="links">
-    <!-- GANTI email dan username -->
-    <button class="btn" id="copy" data-mail="tinesyanur.azmiani24@gmail.com">Salin email</button>
+  <div class="clist">
+    <button id="copy" data-mail="tinesyanur.azmiani24@gmail.com">Salin email</button>
     <a href="https://github.com/Tinesyazmn">GitHub</a>
+    <!-- GANTI username LinkedIn, atau hapus baris ini -->
     <a href="https://linkedin.com/in/username-kamu">LinkedIn</a>
   </div>
-</section>
 </div>
-<footer>© Tinesya Nur Azmiani</footer>
+<footer class="bar">© Tinesya Nur Azmiani</footer>
 <div id="toast" role="status">Email tersalin</div>
 
 <script>
-// filter proyek
-document.querySelectorAll('.chip').forEach(function(c){
-  c.addEventListener('click',function(){
-    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-    document.querySelectorAll('.card').forEach(function(k){
-      k.hidden = c.dataset.f!=='all' && k.dataset.t!==c.dataset.f;
+var tr=document.getElementById('track');
+function step(){return tr.clientWidth*.7}
+document.getElementById('next').onclick=function(){tr.scrollBy({left:step(),behavior:'smooth'})};
+document.getElementById('prev').onclick=function(){tr.scrollBy({left:-step(),behavior:'smooth'})};
+var dlg=document.getElementById('dlg'),dl=document.getElementById('dl');
+document.querySelectorAll('.pc').forEach(function(p){
+  p.onclick=function(){
+    document.getElementById('dt').textContent=p.dataset.title;
+    document.getElementById('dg').textContent=p.dataset.tags;
+    document.getElementById('dd').textContent=p.dataset.desc;
+    if(p.dataset.link){dl.href=p.dataset.link;dl.hidden=false}else{dl.hidden=true}
+    var g=document.getElementById('dgal');g.innerHTML='';
+    (p.dataset.shots||'').split(',').forEach(function(n){
+      n=n.trim();if(!n)return;
+      var i=document.createElement('img');i.src=n;i.alt='Screenshot '+p.dataset.title;
+      i.onerror=function(){i.remove()};g.appendChild(i);
     });
-  });
+    dlg.showModal();
+  };
 });
-// buka/tutup detail
-document.querySelectorAll('.card button').forEach(function(b){
-  b.addEventListener('click',function(){
-    var k=b.closest('.card'), o=k.classList.toggle('open');
-    b.setAttribute('aria-expanded',o);
-    b.textContent=o?'Tutup':'Selengkapnya';
-  });
+document.querySelectorAll('.flip').forEach(function(f){
+  f.onclick=function(){f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true')};
 });
-// salin email
-var t=document.getElementById('toast');
-document.getElementById('copy').addEventListener('click',function(e){
-  var m=e.currentTarget.dataset.mail;
-  function ok(msg){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
+var cp=document.getElementById('copy'),t=document.getElementById('toast'),m=cp.dataset.mail;
+cp.textContent='✉ '+m;
+cp.onclick=function(){
+  function ok(x){t.textContent=x;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
   if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){ok('Email tersalin')},function(){ok(m)})}else{ok(m)}
-});
+};
 </script>
 </body>
 </html>
